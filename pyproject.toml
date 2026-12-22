@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "document-review-mcp"
+version = "0.1.0"
+description = "Read-only FastMCP gateway for the authenticated Document Review API"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastmcp==4.2.11",
+  "azure-identity>=1.25,<2",
+  "aiohttp>=3.12,<4",
+  "httpx[socks]>=0.28,<1",
+  "pydantic-settings>=2.11,<3",
+  "uvicorn>=0.35,<1",
+]
+
+[project.scripts]
+document-review-mcp = "document_review_mcp.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "pytest-asyncio>=1.2,<2", "pytest-cov>=6,<8", "ruff>=0.14,<1", "PyJWT[crypto]>=2.10,<3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.coverage.run]
+source = ["document_review_mcp"]
+
+[tool.coverage.report]
+show_missing = true
