@@ -1,0 +1,1 @@
+"""Document Review MCP gateway."""
